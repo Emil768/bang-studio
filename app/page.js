@@ -947,26 +947,22 @@ const App = () => {
             </ButtonGroup>
 
             <PriceList>
-              <PriceTitle>💰 Наши цены</PriceTitle>
+              <PriceTitle>💰 Цены на AI генерацию</PriceTitle>
               <PriceItem>
-                <PriceName>Лендинг (1 страница)</PriceName>
-                <PriceValue>от 15 000 ₽</PriceValue>
+                <PriceName>1 генерация сайта (любой тип)</PriceName>
+                <PriceValue>99 ₽</PriceValue>
               </PriceItem>
               <PriceItem>
-                <PriceName>Сайт-визитка (до 5 стр.)</PriceName>
-                <PriceValue>от 25 000 ₽</PriceValue>
+                <PriceName>Пакет 10 генераций</PriceName>
+                <PriceValue>890 ₽ <span style={{fontSize: '0.85rem', color: '#999', textDecoration: 'line-through', marginLeft: '0.5rem'}}>990 ₽</span></PriceValue>
               </PriceItem>
               <PriceItem>
-                <PriceName>Корпоративный сайт</PriceName>
-                <PriceValue>от 50 000 ₽</PriceValue>
+                <PriceName>Пакет 50 генераций</PriceName>
+                <PriceValue>3 990 ₽ <span style={{fontSize: '0.85rem', color: '#999', textDecoration: 'line-through', marginLeft: '0.5rem'}}>4 950 ₽</span></PriceValue>
               </PriceItem>
               <PriceItem>
-                <PriceName>Интернет-магазин</PriceName>
-                <PriceValue>от 80 000 ₽</PriceValue>
-              </PriceItem>
-              <PriceItem>
-                <PriceName>Веб-приложение</PriceName>
-                <PriceValue>от 100 000 ₽</PriceValue>
+                <PriceName>Безлимит на месяц</PriceName>
+                <PriceValue>9 990 ₽</PriceValue>
               </PriceItem>
             </PriceList>
 
