@@ -457,6 +457,12 @@ const FooterBottom = styled.div`
 
 const App = () => {
   const [scrolled, setScrolled] = useState(false)
+  const [siteType, setSiteType] = useState('Лендинг')
+  const [description, setDescription] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [generatedHtml, setGeneratedHtml] = useState('')
+  const [showPreview, setShowPreview] = useState(false)
+  const [hasUsedFreeGen, setHasUsedFreeGen] = useState(false)
 
   if (typeof window !== 'undefined') {
     window.addEventListener('scroll', () => {
@@ -464,11 +470,66 @@ const App = () => {
     })
   }
 
+  // Проверяем использовал ли пользователь бесплатную генерацию
+  useState(() => {
+    if (typeof window !== 'undefined') {
+      const used = localStorage.getItem('bangstudio_free_gen_used')
+      setHasUsedFreeGen(used === 'true')
+    }
+  }, [])
+
   const scrollToSection = (id) => {
     const element = document.getElementById(id)
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' })
     }
+  }
+
+  const handleGenerate = async (e) => {
+    e.preventDefault()
+    
+    if (!description.trim()) {
+      alert('Пожалуйста, опишите что вы хотите создать')
+      return
+    }
+
+    setLoading(true)
+
+    try {
+      const response = await fetch('/api/generate-site', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ siteType, description }),
+      })
+
+      const data = await response.json()
+      
+      if (!response.ok) {
+        throw new Error(data.error || 'Ошибка при генерации сайта')
+      }
+      
+      setGeneratedHtml(data.html)
+      setShowPreview(true)
+      
+      // Отмечаем что пользователь использовал бесплатную генерацию
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('bangstudio_free_gen_used', 'true')
+        setHasUsedFreeGen(true)
+      }
+    } catch (err) {
+      alert(err.message)
+      console.error('Error generating site:', err)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const openPreview = () => {
+    const previewWindow = window.open('', '_blank')
+    previewWindow.document.write(generatedHtml)
+    previewWindow.document.close()
   }
 
   const cases = [
