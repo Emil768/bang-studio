@@ -871,17 +871,111 @@ const App = () => {
       <Hero id="hero">
         <HeroContent>
           <HeroTitle>
-            Создаём сайты,<br />которые <span>работают</span>
+            Создай сайт <span>прямо сейчас</span>
           </HeroTitle>
           <HeroSubtitle>
-            Разработка лендингов, интернет-магазинов, корпоративных сайтов и веб-приложений под ключ.<br />
-            Работаем по всей России. Превращаем идеи в digital-решения.
+            AI генерирует профессиональный сайт за минуту.<br />
+            Первая генерация — бесплатно! 🎁
           </HeroSubtitle>
-          <CTAButton onClick={() => scrollToSection('contact')}>
-            Обсудить проект
-          </CTAButton>
+          
+          <GeneratorBox>
+            <GeneratorTitle>🚀 Генератор сайтов</GeneratorTitle>
+            <GeneratorSubtext>
+              {!hasUsedFreeGen ? (
+                <>У вас есть <strong style={{color: '#FF6B35'}}>1 бесплатная генерация</strong>! Используйте её прямо сейчас.</>
+              ) : (
+                'Вы уже использовали бесплатную генерацию. Для продолжения свяжитесь с нами.'
+              )}
+            </GeneratorSubtext>
+            
+            {!hasUsedFreeGen && (
+              <Form onSubmit={handleGenerate}>
+                <FormGroup>
+                  <Label>Тип сайта</Label>
+                  <Select 
+                    value={siteType} 
+                    onChange={(e) => setSiteType(e.target.value)}
+                  >
+                    <option value="Лендинг">Лендинг</option>
+                    <option value="Портфолио">Портфолио</option>
+                    <option value="Визитка">Визитка</option>
+                    <option value="Блог">Блог</option>
+                    <option value="Интернет-магазин">Интернет-магазин</option>
+                  </Select>
+                </FormGroup>
+
+                <FormGroup>
+                  <Label>Опишите ваш проект</Label>
+                  <Textarea 
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                    placeholder="Например: Сайт для кофейни в центре города. Нужно показать меню, фотографии интерьера и контакты..."
+                    required
+                  />
+                </FormGroup>
+
+                <GenerateButton type="submit" disabled={loading}>
+                  {loading ? '⏳ Генерируем...' : '✨ Сгенерировать сайт'}
+                </GenerateButton>
+              </Form>
+            )}
+
+            {hasUsedFreeGen && (
+              <CTAButton onClick={() => scrollToSection('contact')}>
+                Связаться с нами
+              </CTAButton>
+            )}
+          </GeneratorBox>
         </HeroContent>
       </Hero>
+
+      {showPreview && (
+        <PreviewModal onClick={() => setShowPreview(false)}>
+          <PreviewContent onClick={(e) => e.stopPropagation()}>
+            <PreviewTitle>🎉 Сайт готов!</PreviewTitle>
+            <PreviewText>
+              Ваш сайт успешно сгенерирован! Нажмите кнопку ниже, чтобы открыть его в новой вкладке.
+            </PreviewText>
+            
+            <ButtonGroup>
+              <PreviewButton onClick={openPreview}>
+                Открыть сайт
+              </PreviewButton>
+              <CloseButton onClick={() => setShowPreview(false)}>
+                Закрыть
+              </CloseButton>
+            </ButtonGroup>
+
+            <PriceList>
+              <PriceTitle>💰 Наши цены</PriceTitle>
+              <PriceItem>
+                <PriceName>Лендинг (1 страница)</PriceName>
+                <PriceValue>от 15 000 ₽</PriceValue>
+              </PriceItem>
+              <PriceItem>
+                <PriceName>Сайт-визитка (до 5 стр.)</PriceName>
+                <PriceValue>от 25 000 ₽</PriceValue>
+              </PriceItem>
+              <PriceItem>
+                <PriceName>Корпоративный сайт</PriceName>
+                <PriceValue>от 50 000 ₽</PriceValue>
+              </PriceItem>
+              <PriceItem>
+                <PriceName>Интернет-магазин</PriceName>
+                <PriceValue>от 80 000 ₽</PriceValue>
+              </PriceItem>
+              <PriceItem>
+                <PriceName>Веб-приложение</PriceName>
+                <PriceValue>от 100 000 ₽</PriceValue>
+              </PriceItem>
+            </PriceList>
+
+            <PreviewText style={{marginTop: '1.5rem', fontSize: '0.9rem'}}>
+              Понравился результат? Свяжитесь с нами для доработки и размещения на вашем домене! 🚀
+            </PreviewText>
+          </PreviewContent>
+        </PreviewModal>
+      )}
 
       <Section id="cases">
         <SectionTitle>Наши кейсы</SectionTitle>
