@@ -317,15 +317,24 @@ const PreviewModal = styled.div`
   justify-content: center;
   z-index: 9999;
   padding: 2rem;
+  overflow-y: auto;
 `
 
 const PreviewContent = styled.div`
   background: white;
   border-radius: 20px;
   padding: 2.5rem;
-  max-width: 600px;
+  max-width: 1100px;
   width: 100%;
   text-align: center;
+  max-height: 90vh;
+  overflow-y: auto;
+  margin: auto;
+
+  @media (max-width: 768px) {
+    max-width: 100%;
+    padding: 1.5rem;
+  }
 `
 
 const PreviewTitle = styled.h2`
