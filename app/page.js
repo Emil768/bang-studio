@@ -1032,23 +1032,77 @@ const App = () => {
             </ButtonGroup>
 
             <PriceList>
-              <PriceTitle>💰 Цены на AI генерацию</PriceTitle>
-              <PriceItem>
-                <PriceName>1 генерация сайта (любой тип)</PriceName>
-                <PriceValue>99 ₽</PriceValue>
-              </PriceItem>
-              <PriceItem>
-                <PriceName>Пакет 10 генераций</PriceName>
-                <PriceValue>890 ₽ <span style={{fontSize: '0.85rem', color: '#999', textDecoration: 'line-through', marginLeft: '0.5rem'}}>990 ₽</span></PriceValue>
-              </PriceItem>
-              <PriceItem>
-                <PriceName>Пакет 50 генераций</PriceName>
-                <PriceValue>3 990 ₽ <span style={{fontSize: '0.85rem', color: '#999', textDecoration: 'line-through', marginLeft: '0.5rem'}}>4 950 ₽</span></PriceValue>
-              </PriceItem>
-              <PriceItem>
-                <PriceName>Безлимит на месяц</PriceName>
-                <PriceValue>9 990 ₽</PriceValue>
-              </PriceItem>
+              <PriceTitle>💰 Выберите свой тариф</PriceTitle>
+              
+              <PriceCard>
+                <PriceName>Стартовый</PriceName>
+                <PriceAmount>
+                  <PriceValue>99 ₽</PriceValue>
+                  <span style={{fontSize: '0.875rem', color: '#666'}}>/ генерация</span>
+                </PriceAmount>
+                <PriceFeatures>
+                  <PriceFeature>1 генерация сайта</PriceFeature>
+                  <PriceFeature>Любой тип проекта</PriceFeature>
+                  <PriceFeature>Мгновенный результат</PriceFeature>
+                  <PriceFeature>Готовый HTML код</PriceFeature>
+                </PriceFeatures>
+                <BuyButton onClick={() => scrollToSection('contact')}>
+                  Попробовать
+                </BuyButton>
+              </PriceCard>
+
+              <PriceCard popular>
+                <PriceBadge>🔥 Популярный</PriceBadge>
+                <PriceName light>Базовый</PriceName>
+                <PriceAmount>
+                  <PriceValue light>890 ₽</PriceValue>
+                  <PriceOld light>990 ₽</PriceOld>
+                </PriceAmount>
+                <PriceFeatures>
+                  <PriceFeature light>10 генераций сайтов</PriceFeature>
+                  <PriceFeature light>Экономия 100 ₽</PriceFeature>
+                  <PriceFeature light>89 ₽ за генерацию</PriceFeature>
+                  <PriceFeature light>Не сгорают</PriceFeature>
+                </PriceFeatures>
+                <BuyButton light onClick={() => scrollToSection('contact')}>
+                  Купить пакет
+                </BuyButton>
+              </PriceCard>
+
+              <PriceCard>
+                <PriceBadge style={{background: 'linear-gradient(135deg, #4CAF50 0%, #45a049 100%)'}}>💎 Выгодно</PriceBadge>
+                <PriceName>Профи</PriceName>
+                <PriceAmount>
+                  <PriceValue>3 990 ₽</PriceValue>
+                  <PriceOld>4 950 ₽</PriceOld>
+                </PriceAmount>
+                <PriceFeatures>
+                  <PriceFeature>50 генераций сайтов</PriceFeature>
+                  <PriceFeature>Экономия 960 ₽</PriceFeature>
+                  <PriceFeature>80 ₽ за генерацию</PriceFeature>
+                  <PriceFeature>Приоритетная поддержка</PriceFeature>
+                </PriceFeatures>
+                <BuyButton onClick={() => scrollToSection('contact')}>
+                  Купить пакет
+                </BuyButton>
+              </PriceCard>
+
+              <PriceCard>
+                <PriceName>Безлимит</PriceName>
+                <PriceAmount>
+                  <PriceValue>9 990 ₽</PriceValue>
+                  <span style={{fontSize: '0.875rem', color: '#666'}}>/ месяц</span>
+                </PriceAmount>
+                <PriceFeatures>
+                  <PriceFeature>∞ Неограниченно</PriceFeature>
+                  <PriceFeature>Все типы сайтов</PriceFeature>
+                  <PriceFeature>VIP поддержка 24/7</PriceFeature>
+                  <PriceFeature>Доработка под ключ</PriceFeature>
+                </PriceFeatures>
+                <BuyButton onClick={() => scrollToSection('contact')}>
+                  Оформить подписку
+                </BuyButton>
+              </PriceCard>
             </PriceList>
 
             <PreviewText style={{marginTop: '1.5rem', fontSize: '0.9rem'}}>
