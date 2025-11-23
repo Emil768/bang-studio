@@ -1,0 +1,6 @@
+# robots.txt for Bang Studio
+
+User-agent: *
+Allow: /
+
+Sitemap: https://bangstudio.ru/sitemap.xml
