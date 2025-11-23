@@ -1,45 +1,649 @@
 'use client'
 
-import { useEffect } from "react";
+import styled from 'styled-components'
+import { useState } from 'react'
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await fetch('/api/');
-      const data = await response.json();
-      console.log(data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
+const GlobalStyle = styled.div`
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: #1a1a1a;
+    background: #ffffff;
+    line-height: 1.6;
+  }
+`
+
+const Header = styled.header`
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #f0f0f0;
+  z-index: 1000;
+  transition: all 0.3s ease;
+
+  &.scrolled {
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+  }
+`
+
+const Nav = styled.nav`
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+`
+
+const Logo = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  cursor: pointer;
+
+  .logo-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #FF6B35 0%, #ff8c5a 100%);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 900;
+    font-size: 1.25rem;
+  }
+`
+
+const NavLinks = styled.div`
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+`
+
+const NavLink = styled.a`
+  color: #666;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  cursor: pointer;
+
+  &:hover {
+    color: #FF6B35;
+  }
+`
+
+const CTAButton = styled.button`
+  background: #FF6B35;
+  color: white;
+  border: none;
+  padding: 0.875rem 2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: #ff8c5a;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+`
+
+const Hero = styled.section`
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ffffff 0%, #fff5f2 100%);
+  padding: 8rem 2rem 4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(255, 107, 53, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -50%;
+    left: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255, 107, 53, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+`
+
+const HeroContent = styled.div`
+  max-width: 900px;
+  position: relative;
+  z-index: 1;
+`
+
+const HeroTitle = styled.h1`
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+  color: #1a1a1a;
+
+  span {
+    color: #FF6B35;
+    position: relative;
+    display: inline-block;
+  }
+
+  @media (max-width: 768px) {
+    font-size: 2.5rem;
+  }
+`
+
+const HeroSubtitle = styled.p`
+  font-size: 1.25rem;
+  color: #666;
+  margin-bottom: 3rem;
+  line-height: 1.8;
+
+  @media (max-width: 768px) {
+    font-size: 1.1rem;
+  }
+`
+
+const Section = styled.section`
+  padding: 6rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+`
+
+const SectionTitle = styled.h2`
+  font-size: 3rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 1rem;
+  color: #1a1a1a;
+
+  @media (max-width: 768px) {
+    font-size: 2rem;
+  }
+`
+
+const SectionSubtitle = styled.p`
+  text-align: center;
+  color: #666;
+  font-size: 1.125rem;
+  margin-bottom: 4rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+`
+
+const CasesGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+`
+
+const CaseCard = styled.div`
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+  }
+`
+
+const CaseImage = styled.div`
+  width: 100%;
+  height: 240px;
+  background: ${props => props.bg || 'linear-gradient(135deg, #FF6B35 0%, #ff8c5a 100%)'};
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  ${CaseCard}:hover &::after {
+    opacity: 1;
+  }
+`
+
+const CaseContent = styled.div`
+  padding: 1.75rem;
+`
+
+const CaseCategory = styled.span`
+  display: inline-block;
+  background: #fff5f2;
+  color: #FF6B35;
+  padding: 0.375rem 0.875rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+`
+
+const CaseTitle = styled.h3`
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: #1a1a1a;
+`
+
+const CaseDescription = styled.p`
+  color: #666;
+  line-height: 1.6;
+  font-size: 1rem;
+`
+
+const TestimonialsSection = styled(Section)`
+  background: #fafafa;
+  margin: 0;
+  max-width: 100%;
+  padding: 6rem 2rem;
+`
+
+const TestimonialsGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+`
+
+const TestimonialCard = styled.div`
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+  position: relative;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  &::before {
+    content: '"';
+    position: absolute;
+    top: 1rem;
+    left: 1.5rem;
+    font-size: 4rem;
+    color: #FF6B35;
+    opacity: 0.2;
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+`
+
+const TestimonialText = styled.p`
+  color: #333;
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+`
+
+const TestimonialAuthor = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+`
+
+const AuthorAvatar = styled.div`
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF6B35 0%, #ff8c5a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 1.125rem;
+`
+
+const AuthorInfo = styled.div`
+  display: flex;
+  flex-direction: column;
+`
+
+const AuthorName = styled.span`
+  font-weight: 600;
+  color: #1a1a1a;
+  font-size: 1rem;
+`
+
+const AuthorPosition = styled.span`
+  color: #999;
+  font-size: 0.875rem;
+`
+
+const Footer = styled.footer`
+  background: #1a1a1a;
+  color: white;
+  padding: 4rem 2rem 2rem;
+  text-align: center;
+`
+
+const FooterContent = styled.div`
+  max-width: 1200px;
+  margin: 0 auto;
+`
+
+const FooterLogo = styled.div`
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+
+  .logo-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #FF6B35 0%, #ff8c5a 100%);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1.5rem;
+  }
+`
+
+const FooterText = styled.p`
+  color: #999;
+  margin-bottom: 2rem;
+  font-size: 1.125rem;
+`
+
+const SocialLinks = styled.div`
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  margin-bottom: 3rem;
+`
+
+const SocialLink = styled.a`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 107, 53, 0.1);
+  color: #FF6B35;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: #FF6B35;
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+`
+
+const FooterBottom = styled.div`
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #666;
+  font-size: 0.875rem;
+`
+
+const App = () => {
+  const [scrolled, setScrolled] = useState(false)
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('scroll', () => {
+      setScrolled(window.scrollY > 50)
+    })
+  }
+
+  const scrollToSection = (id) => {
+    const element = document.getElementById(id)
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' })
     }
-  };
+  }
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
+  const cases = [
+    {
+      category: 'Лендинг',
+      title: 'TechStart',
+      description: 'Промо-сайт для IT стартапа с анимациями и интерактивными элементами',
+      bg: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
+    },
+    {
+      category: 'Интернет-магазин',
+      title: 'Fashion Store',
+      description: 'Полнофункциональный магазин одежды с корзиной, фильтрами и личным кабинетом',
+      bg: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)'
+    },
+    {
+      category: 'Корпоративный сайт',
+      title: 'BizPro Solutions',
+      description: 'Многостраничный сайт для B2B компании с CRM интеграцией',
+      bg: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)'
+    },
+    {
+      category: 'Портфолио',
+      title: 'Creative Designer',
+      description: 'Минималистичное портфолио дизайнера с галереей работ',
+      bg: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)'
+    },
+    {
+      category: 'Блог',
+      title: 'TravelBlog',
+      description: 'Платформа для путешественников с системой публикаций и комментариями',
+      bg: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)'
+    },
+    {
+      category: 'Веб-приложение',
+      title: 'Task Manager Pro',
+      description: 'SaaS приложение для управления проектами и задачами команды',
+      bg: 'linear-gradient(135deg, #FF6B35 0%, #ff8c5a 100%)'
+    }
+  ]
+
+  const testimonials = [
+    {
+      text: 'Bang Studio создали для нас невероятный сайт! Проект был сдан в срок, все пожелания учтены. Конверсия выросла на 40% за первый месяц.',
+      author: 'Алексей Морозов',
+      position: 'CEO, TechVision',
+      initial: 'А'
+    },
+    {
+      text: 'Профессиональный подход на всех этапах разработки. Ребята предложили решения, о которых мы даже не думали. Рекомендую!',
+      author: 'Мария Петрова',
+      position: 'Маркетолог, GreenLife',
+      initial: 'М'
+    },
+    {
+      text: 'Отличная команда! Сделали интернет-магазин быстро и качественно. Сайт работает стабильно, клиенты довольны удобством.',
+      author: 'Дмитрий Козлов',
+      position: 'Владелец, FashionHub',
+      initial: 'Д'
+    },
+    {
+      text: 'Обратились в Bang Studio за корпоративным сайтом. Результат превзошёл ожидания - современный дизайн и удобная админка.',
+      author: 'Елена Соколова',
+      position: 'Директор, BizConsult',
+      initial: 'Е'
+    },
+    {
+      text: 'Спасибо за веб-приложение! Теперь управлять проектами стало намного проще. Интерфейс интуитивный, всё работает как часы.',
+      author: 'Игорь Волков',
+      position: 'PM, DevTeam',
+      initial: 'И'
+    },
+    {
+      text: 'Сотрудничество с Bang Studio - это всегда качество и надёжность. Уже третий проект делаем с ними, и каждый раз на высоте!',
+      author: 'Ольга Новикова',
+      position: 'Основатель, CreativeSpace',
+      initial: 'О'
+    }
+  ]
 
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" alt="Emergent" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+    <GlobalStyle>
+      <Header className={scrolled ? 'scrolled' : ''}>
+        <Nav>
+          <Logo onClick={() => scrollToSection('hero')}>
+            <div className="logo-icon">B</div>
+            <span>Bang Studio</span>
+          </Logo>
+          <NavLinks>
+            <NavLink onClick={() => scrollToSection('cases')}>Кейсы</NavLink>
+            <NavLink onClick={() => scrollToSection('testimonials')}>Отзывы</NavLink>
+            <NavLink onClick={() => scrollToSection('contact')}>Контакты</NavLink>
+          </NavLinks>
+        </Nav>
+      </Header>
 
-function App() {
-  return (
-    <div className="App">
-      <Home />
-    </div>
-  );
+      <Hero id="hero">
+        <HeroContent>
+          <HeroTitle>
+            Создаём сайты,<br />которые <span>работают</span>
+          </HeroTitle>
+          <HeroSubtitle>
+            Разработка лендингов, интернет-магазинов, корпоративных сайтов и веб-приложений под ключ.<br />
+            Работаем по всей России. Превращаем идеи в digital-решения.
+          </HeroSubtitle>
+          <CTAButton onClick={() => scrollToSection('contact')}>
+            Обсудить проект
+          </CTAButton>
+        </HeroContent>
+      </Hero>
+
+      <Section id="cases">
+        <SectionTitle>Наши кейсы</SectionTitle>
+        <SectionSubtitle>
+          Каждый проект - это уникальное решение с душой и вниманием к деталям
+        </SectionSubtitle>
+        <CasesGrid>
+          {cases.map((caseItem, index) => (
+            <CaseCard key={index}>
+              <CaseImage bg={caseItem.bg} />
+              <CaseContent>
+                <CaseCategory>{caseItem.category}</CaseCategory>
+                <CaseTitle>{caseItem.title}</CaseTitle>
+                <CaseDescription>{caseItem.description}</CaseDescription>
+              </CaseContent>
+            </CaseCard>
+          ))}
+        </CasesGrid>
+      </Section>
+
+      <TestimonialsSection id="testimonials">
+        <SectionTitle>Отзывы клиентов</SectionTitle>
+        <SectionSubtitle>
+          Нам доверяют, потому что мы делаем работу на совесть
+        </SectionSubtitle>
+        <TestimonialsGrid>
+          {testimonials.map((testimonial, index) => (
+            <TestimonialCard key={index}>
+              <TestimonialText>{testimonial.text}</TestimonialText>
+              <TestimonialAuthor>
+                <AuthorAvatar>{testimonial.initial}</AuthorAvatar>
+                <AuthorInfo>
+                  <AuthorName>{testimonial.author}</AuthorName>
+                  <AuthorPosition>{testimonial.position}</AuthorPosition>
+                </AuthorInfo>
+              </TestimonialAuthor>
+            </TestimonialCard>
+          ))}
+        </TestimonialsGrid>
+      </TestimonialsSection>
+
+      <Footer id="contact">
+        <FooterContent>
+          <FooterLogo>
+            <div className="logo-icon">B</div>
+            <span>Bang Studio</span>
+          </FooterLogo>
+          <FooterText>
+            Готовы обсудить ваш проект? Свяжитесь с нами!
+          </FooterText>
+          <SocialLinks>
+            <SocialLink href="https://t.me/bangstudio" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.832.941z"/>
+              </svg>
+              Telegram
+            </SocialLink>
+          </SocialLinks>
+          <FooterBottom>
+            © 2025 Bang Studio. Все права защищены. Разработка сайтов по всей России.
+          </FooterBottom>
+        </FooterContent>
+      </Footer>
+    </GlobalStyle>
+  )
 }
 
-export default App;
+export default App
