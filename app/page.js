@@ -386,39 +386,124 @@ const CloseButton = styled.button`
 `
 
 const PriceList = styled.div`
-  background: #fafafa;
-  border-radius: 12px;
-  padding: 1.5rem;
   margin-top: 2rem;
-`
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
 
-const PriceTitle = styled.h3`
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #1a1a1a;
-  margin-bottom: 1rem;
-  text-align: center;
-`
-
-const PriceItem = styled.div`
-  display: flex;
-  justify-content: space-between;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid #e0e0e0;
-
-  &:last-child {
-    border-bottom: none;
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
   }
 `
 
-const PriceName = styled.span`
-  color: #333;
-  font-weight: 500;
+const PriceTitle = styled.h3`
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  grid-column: 1 / -1;
+`
+
+const PriceCard = styled.div`
+  background: ${props => props.popular ? 'linear-gradient(135deg, #FF6B35 0%, #ff8c5a 100%)' : 'white'};
+  border: ${props => props.popular ? 'none' : '2px solid #f0f0f0'};
+  border-radius: 16px;
+  padding: 1.5rem;
+  position: relative;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 107, 53, 0.2);
+    border-color: #FF6B35;
+  }
+`
+
+const PriceBadge = styled.div`
+  position: absolute;
+  top: -10px;
+  right: 15px;
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  color: #1a1a1a;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+`
+
+const PriceName = styled.h4`
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: ${props => props.light ? 'white' : '#1a1a1a'};
+  margin: 0;
+`
+
+const PriceAmount = styled.div`
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
 `
 
 const PriceValue = styled.span`
-  color: #FF6B35;
+  font-size: 2rem;
+  font-weight: 800;
+  color: ${props => props.light ? 'white' : '#FF6B35'};
+`
+
+const PriceOld = styled.span`
+  font-size: 1rem;
+  color: ${props => props.light ? 'rgba(255,255,255,0.7)' : '#999'};
+  text-decoration: line-through;
+`
+
+const PriceFeatures = styled.ul`
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+`
+
+const PriceFeature = styled.li`
+  font-size: 0.875rem;
+  color: ${props => props.light ? 'rgba(255,255,255,0.95)' : '#666'};
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  &:before {
+    content: '✓';
+    color: ${props => props.light ? '#FFD700' : '#FF6B35'};
+    font-weight: bold;
+    font-size: 1rem;
+  }
+`
+
+const BuyButton = styled.button`
+  background: ${props => props.light ? 'white' : 'linear-gradient(135deg, #FF6B35 0%, #ff8c5a 100%)'};
+  color: ${props => props.light ? '#FF6B35' : 'white'};
+  border: none;
+  padding: 0.875rem 1.5rem;
+  border-radius: 10px;
   font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px ${props => props.light ? 'rgba(255,255,255,0.3)' : 'rgba(255, 107, 53, 0.3)'};
+  }
 `
 
 const Section = styled.section`
