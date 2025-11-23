@@ -117,7 +117,6 @@ const Hero = styled.section`
   justify-content: center;
   background: linear-gradient(135deg, #ffffff 0%, #fff5f2 100%);
   padding: 8rem 2rem 4rem;
-  text-align: center;
   position: relative;
   overflow: hidden;
 
@@ -148,14 +147,16 @@ const HeroContent = styled.div`
   max-width: 900px;
   position: relative;
   z-index: 1;
+  width: 100%;
 `
 
 const HeroTitle = styled.h1`
-  font-size: 4rem;
+  font-size: 3.5rem;
   font-weight: 800;
   line-height: 1.2;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
   color: #1a1a1a;
+  text-align: center;
 
   span {
     color: #FF6B35;
@@ -169,14 +170,255 @@ const HeroTitle = styled.h1`
 `
 
 const HeroSubtitle = styled.p`
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   color: #666;
   margin-bottom: 3rem;
   line-height: 1.8;
+  text-align: center;
 
   @media (max-width: 768px) {
-    font-size: 1.1rem;
+    font-size: 1rem;
   }
+`
+
+const GeneratorBox = styled.div`
+  background: white;
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  margin-top: 2rem;
+
+  @media (max-width: 768px) {
+    padding: 1.5rem;
+  }
+`
+
+const GeneratorTitle = styled.h3`
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 0.5rem;
+  text-align: center;
+`
+
+const GeneratorSubtext = styled.p`
+  color: #666;
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+`
+
+const FreeGenBadge = styled.div`
+  display: inline-block;
+  background: linear-gradient(135deg, #FF6B35 0%, #ff8c5a 100%);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: 1.5rem;
+`
+
+const Form = styled.form`
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+`
+
+const FormGroup = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+`
+
+const Label = styled.label`
+  font-weight: 600;
+  color: #333;
+  font-size: 0.95rem;
+`
+
+const Select = styled.select`
+  padding: 0.875rem 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: 'Inter', sans-serif;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:focus {
+    outline: none;
+    border-color: #FF6B35;
+  }
+
+  &:hover {
+    border-color: #FF6B35;
+  }
+`
+
+const Textarea = styled.textarea`
+  padding: 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: 'Inter', sans-serif;
+  resize: vertical;
+  min-height: 120px;
+  transition: all 0.3s ease;
+
+  &:focus {
+    outline: none;
+    border-color: #FF6B35;
+  }
+
+  &::placeholder {
+    color: #999;
+  }
+`
+
+const GenerateButton = styled.button`
+  background: linear-gradient(135deg, #FF6B35 0%, #ff8c5a 100%);
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 1.125rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+`
+
+const PreviewModal = styled.div`
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 2rem;
+`
+
+const PreviewContent = styled.div`
+  background: white;
+  border-radius: 20px;
+  padding: 2.5rem;
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+`
+
+const PreviewTitle = styled.h2`
+  font-size: 2rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin-bottom: 1rem;
+`
+
+const PreviewText = styled.p`
+  color: #666;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+`
+
+const ButtonGroup = styled.div`
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+`
+
+const PreviewButton = styled.button`
+  background: linear-gradient(135deg, #FF6B35 0%, #ff8c5a 100%);
+  color: white;
+  border: none;
+  padding: 0.875rem 2rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
+  }
+`
+
+const CloseButton = styled.button`
+  background: #f0f0f0;
+  color: #666;
+  border: none;
+  padding: 0.875rem 2rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: #e0e0e0;
+  }
+`
+
+const PriceList = styled.div`
+  background: #fafafa;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 2rem;
+`
+
+const PriceTitle = styled.h3`
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 1rem;
+  text-align: center;
+`
+
+const PriceItem = styled.div`
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #e0e0e0;
+
+  &:last-child {
+    border-bottom: none;
+  }
+`
+
+const PriceName = styled.span`
+  color: #333;
+  font-weight: 500;
+`
+
+const PriceValue = styled.span`
+  color: #FF6B35;
+  font-weight: 700;
 `
 
 const Section = styled.section`
